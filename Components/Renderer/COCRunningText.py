@@ -426,7 +426,10 @@ class COCRunningText(Renderer):
         else:
             return False
 
-        self.xW = max(self.W, text_width)
+        # a wrapped text that scrolls up or down keeps the width of the area: a wider label breaks the lines elsewhere and the area cuts
+        # off what is beyond it (the measured width can be a few pixels more than the width it was wrapped at)
+        wrappedVertical = self.direction in self.VERTICAL_DIRECTIONS and self.txtflags & RT_WRAP
+        self.xW = self.W if wrappedVertical else max(self.W, text_width)
         self.xH = max(self.H, text_height)
 
         self.scroll_label.resize(eSize(self.xW, self.xH))
