@@ -1,4 +1,4 @@
-CATEGORY ?= "Extensions"
+CATEGORY ?= "SystemPlugins"
 
 plugindir = $(libdir)/enigma2/python/Plugins/$(CATEGORY)/$(PLUGIN)
 
