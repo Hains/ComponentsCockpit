@@ -1,4 +1,5 @@
 CATEGORY ?= "SystemPlugins"
+PLUGIN ? = "ComponentsCockpit"
 
 plugindir = $(libdir)/enigma2/python/Plugins/$(CATEGORY)/$(PLUGIN)
 
